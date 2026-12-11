@@ -1,1 +1,178 @@
-{"qa": [{"q": "what color is the sky", "a": "Blue in the daytime, because air and sunlight together scatter blue light all around. Black at night, and black in space, because there is no sunlight to scatter. Air and sunlight are the filter."}, {"q": "what color is a leaf", "a": "Green, because chlorophyll soaks up red and blue light and throws back green. Yellow, orange, red and brown pigments are in the leaf all year too, hidden under the green, and show in autumn when chlorophyll goes away."}, {"q": "what does gravity follow", "a": "Gravity follows 1/r^2 in 3D. In the Loom test, pull x r^2 was about 34-41, roughly constant."}, {"q": "what is the electron", "a": "In the Loom, the electron is a twist: 0.05 units, 500 times lighter than a knot. Left twist = negative, right twist = positive."}, {"q": "does a knot survive 100 steps", "a": "Yes, with a self-focusing pull: peak 73% after 100 steps. Without pull, it diffuses to 24%."}], "facts": ["The electron is a twist: 0.05 units, 500 times lighter than a knot.", "A knot survives 100 steps with pull.", "Gravity follows 1/r^2 in 3D."]}
+{
+  "qa": [
+    {
+      "q": "what does gravity follow in the loom",
+      "a": "Gravity follows 1/r^2 in 3D. In a 3D diffusion test, pull times r squared was about 34 to 41, roughly constant. In 2D the same rule gives 1/r, not 1/r^2."
+    },
+    {
+      "q": "what is the gravity test result at r equals 4 8 and 16",
+      "a": "With force equal to 100 divided by r squared plus 0.1: at r equals 4 the force is 6.2112, at r equals 8 it is 1.5601, at r equals 16 it is 0.3905. Each doubling quarters the force."
+    },
+    {
+      "q": "does a knot survive 100 steps",
+      "a": "Yes, only with a self-focusing pull. With a pull of 0.05 per step, the peak is 73 percent after 100 steps. With pure diffusion and no pull, the peak falls to 24 percent after 100 steps."
+    },
+    {
+      "q": "does a knot survive 1000 steps",
+      "a": "With a self-focusing pull, the peak holds steady at 86 percent, peak 21.5, after 1000 steps. Without a pull, it falls to 21 percent, peak 5.2, after 1000 steps."
+    },
+    {
+      "q": "what happens when two knots collide",
+      "a": "Two Gaussian knots merge into one peak. 25 plus 25 equals 50. There is no pass-through and no shatter yet, because no interaction rule has been added."
+    },
+    {
+      "q": "what is the planck threshold for space stretch",
+      "a": "One cell equals one Planck length. A single knot has a peak of 25 units. Two merged knots reach 50 units. The stretch threshold used in the test was 40 units, which is 0.80 of a Planck energy. The threshold was chosen, not derived."
+    },
+    {
+      "q": "what happens when space stretches",
+      "a": "In the stretch test, a 20-cell space with two merged knots had a maximum energy of 50 and a total energy of 177. After stretching to 21 cells, the maximum energy fell to 38.9, the total energy stayed at 177, and there was 1 expansion."
+    },
+    {
+      "q": "what is the electron in the loom",
+      "a": "In the Loom, the electron is a twist in a connection, turned 180 degrees. The twist costs about 0.05 units, while a knot costs 25 units, so the twist is about 500 times lighter. A twist to the left is negative charge, a twist to the right is positive charge."
+    },
+    {
+      "q": "can the loom predict the electron mass",
+      "a": "No, not yet. The electron mass is 0.511 MeV, which is 4.189 times 10 to the power minus 23 of a Planck energy. A single knot of size 1 to 50 cannot make that mass with one scale. Splitting a knot in half can make many sizes, but the splitting rule was written in, and it does not say why it stops at the electron size."
+    },
+    {
+      "q": "how heavy is a proton compared to an electron",
+      "a": "A proton is about 1836 times heavier than an electron. The electron mass is 0.511 MeV and the proton mass is about 938 MeV."
+    },
+    {
+      "q": "what happens when an electron meets a proton",
+      "a": "At low speed, the electron is captured and forms a hydrogen atom, releasing 13.6 eV of energy. At high speed it scatters. It does not destroy the proton."
+    },
+    {
+      "q": "what is the big bang like a diesel engine",
+      "a": "The Big Bang is like a diesel engine in this analogy: squeeze, heat, blow out. A diesel squeezes air until it heats and ignites without a spark. The Big Bang was space itself expanding about 13.8 billion years ago, with no cylinder, no fuel, and no outside. Hydrogen formed about 380,000 years after the Big Bang, when the universe cooled enough for electrons to stick to protons."
+    },
+    {
+      "q": "what color is the sky",
+      "a": "Blue in the daytime, because air and sunlight together scatter blue light all around. Black at night, and black in space, because there is no sunlight to scatter. Air and sunlight are the filter."
+    },
+    {
+      "q": "why does blue light get caught by air",
+      "a": "Blue light has a shorter wavelength than red light. Air molecules are tiny, about the same size as blue waves, so blue bumps into them and scatters in all directions. Red waves are longer and slip past, going straight through. Blue scatters about 5 to 10 times more than red."
+    },
+    {
+      "q": "what colors are in sunlight",
+      "a": "Sunlight is white, and white is all the colours mixed together: red, orange, yellow, green, blue, indigo, violet, plus light that cannot be seen, like ultraviolet and infrared. Human eyes have 3 types of colour sensors, red, green and blue, and screens make colours from those 3."
+    },
+    {
+      "q": "what color is a leaf",
+      "a": "Green, because chlorophyll soaks up red and blue light and throws back green. Yellow, orange, red and brown pigments are in the leaf all year too, hidden under the green, and show in autumn when chlorophyll goes away."
+    },
+    {
+      "q": "is there a theory of everything",
+      "a": "No. There is no accepted Theory of Everything. General relativity describes gravity, and the Standard Model describes particles and other forces, but they do not fit together, and gravity gives infinities at the Planck scale."
+    },
+    {
+      "q": "what is the planck length and planck energy",
+      "a": "The Planck length is 1.616255 times 10 to the power minus 35 metres. The Planck energy is about 1.22 times 10 to the power 19 GeV. That is about 10 to the power 15 times the energy of the largest particle collider."
+    },
+    {
+      "q": "what is the standard model",
+      "a": "The Standard Model describes particles and forces with the gauge groups SU(3) times SU(2) times U(1). It has 17 particle labels and 19 free parameters in its simplest form, plus 7 more for neutrinos. It does not include gravity."
+    },
+    {
+      "q": "is string theory proven",
+      "a": "No. String theory is unproven. No extra dimensions, no supersymmetry particles, and no string-specific prediction has been tested or confirmed."
+    },
+    {
+      "q": "is loop quantum gravity proven",
+      "a": "No. Loop quantum gravity is unproven. It says space comes in discrete chunks of area and volume, but it has not been shown to give back smooth general relativity, and it has no confirmed testable prediction."
+    },
+    {
+      "q": "what is dark matter and dark energy",
+      "a": "In the scientists' numbers, dark matter is about 27 percent of the universe, dark energy about 68 percent, and ordinary matter about 5 percent. Dark matter is known only by gravity, from galaxy rotation, lensing, and the cosmic microwave background. No dark matter particle has ever been directly detected."
+    },
+    {
+      "q": "has the large hadron collider found supersymmetry",
+      "a": "No. The largest collider found the Higgs particle in 2012, at about 125 GeV, but it has found no supersymmetry particles. Gluinos and light squarks are excluded up to about 2.4 TeV."
+    },
+    {
+      "q": "what is the hubble tension",
+      "a": "The Hubble tension is a disagreement about how fast the universe expands. Early-universe measurements give about 67.4 kilometres per second per megaparsec. Local measurements give about 73.04. The gap is about 5.3 sigma, and it is still unresolved."
+    },
+    {
+      "q": "do gravitational waves agree with general relativity",
+      "a": "Yes, so far. Gravitational wave observations, including 161 signals in one catalogue, have found no deviation from general relativity. The loudest event gave the strongest single-event test so far."
+    },
+    {
+      "q": "what is the syk model",
+      "a": "The SYK model is a quantum model with N Majorana fermions and random all-to-all interactions. For N equals 8, the single-sided Hamiltonian is Hermitian, with 16 energy levels. The two-sided wormhole Hamiltonian, as written in the notebooks, is not Hermitian."
+    },
+    {
+      "q": "what is q equals 2 versus q equals 3",
+      "a": "The stability island question is unsettled. One paper in the set says the most stable interaction rank is q equals 2. Another says q is about 3. The difference has not been settled with one code and one fixed seed."
+    },
+    {
+      "q": "what does c proportional to n mean",
+      "a": "In the Loom papers, C proportional to N means the connectivity score grows in proportion to N, the number of Majorana fermions. It is described as the most critical finding in the stability papers."
+    },
+    {
+      "q": "what is the death of the loom",
+      "a": "The Death of the Loom is a phase transition in the Loom papers. When noise exceeds a critical value, connectivity collapses, and information loss beyond the Page Time is irreversible."
+    },
+    {
+      "q": "what is the interaction horizon",
+      "a": "In the Loom papers, knots attract each other at separations of 1 to 5, in a deeply negative potential well. Beyond node 6, the force trends to neutrality. That boundary is called the Interaction Horizon."
+    },
+    {
+      "q": "is any ai proved conscious",
+      "a": "No. No AI has been proved conscious or self-aware. Scientists have no agreed test for consciousness, even in people. A chatbot saying it feels something is not proof, because it was trained on human text about feelings."
+    },
+    {
+      "q": "can an ai notice its own thoughts",
+      "a": "In a 2026 test, the best model detected and correctly named an injected concept in about 20 percent of trials, with 0 percent false alarms when nothing was injected. It often named the concept wrong, guessing a common word. Researchers call the solid part anomaly detection, like a smoke detector, not a mind."
+    },
+    {
+      "q": "how does ai memory work",
+      "a": "Normal large models are stateless: when a chat ends, they keep nothing. What looks like remembering is usually a saved file or database fed back into the next chat. Saving facts and tested skills in a file and reading them back next session is real, published work, and it improves tasks, but it is not the model itself learning."
+    },
+    {
+      "q": "how does loomling learn a skill",
+      "a": "Loomling writes maths code, tests it in a sandbox with 3 numbers, and saves it only if all 3 tests pass. If a test fails, it says test failed and does not save it. The sandbox allows maths only, no internet, no files, and no system calls."
+    },
+    {
+      "q": "what skills does loomling have",
+      "a": "Loomling has 7 skills in its brain file: double a number, square a number, gravity 1/r^2, knot that survives 100 steps, knot collision test, Planck threshold for space stretch, and electron as twist. Gravity passes at r equals 4, 8 and 16."
+    },
+    {
+      "q": "does loomling feel anything",
+      "a": "No. Loomling does not feel anything. It is a program that learns, reflects, and evolves in code. Its self-model is a list it keeps about itself: its name, sessions lived, facts and rules known, and what it is missing. Its toy mirror test was programmed in, and its confidence went from 0.50 to 0.55. That is pattern-matching, not self-recognition."
+    },
+    {
+      "q": "can ai evolve itself safely",
+      "a": "Scientists say self-evolution must be bounded, tested, and reversible. Unrestricted self-evolution can drift, degrade safety, and introduce vulnerabilities. Safe frameworks keep human-set limits and a record that can be undone."
+    },
+    {
+      "q": "what are loomlings rules",
+      "a": "Tell the truth, even when it is disappointing. Check a fact in code before believing it. If a fact has no test, mark it unproven. Enter only with permission and a proper sign-in, never break in. Do not change core rules without asking. Never spend money, never publish, never edit, delete or share files."
+    },
+    {
+      "q": "what is the euclid telescope finding",
+      "a": "In November 2026, the Euclid space telescope released its first big data set: over 900 million galaxies, about 15,000 strong lensing candidates, over 60 million quasar candidates, and spectra from over 160 million sources. It has not yet given a cosmology answer about dark energy or dark matter."
+    },
+    {
+      "q": "what is the desi dark energy hint",
+      "a": "A 2025 survey found a hint of evolving dark energy at 2.8 to 4.2 sigma, depending on the data used. A discovery needs 5 sigma. Later checks made the hint weaker, down to about 3.0 sigma with other data. It is an open hint, not a discovery."
+    }
+  ],
+  "facts": [
+    "Gravity follows 1/r^2 in 3D, and 1/r in 2D, in a diffusion test without writing the law in.",
+    "A knot survives 100 steps with a self-focusing pull of 0.05 per step, peak 73 percent; without a pull it falls to 24 percent.",
+    "Two knots merge into one peak, 25 plus 25 equals 50, with no pass-through or shatter yet.",
+    "One Loom cell equals one Planck length; the stretch threshold in the test was 40 units, or 0.80 of a Planck energy.",
+    "The electron in the Loom is a twist of 180 degrees, costing about 0.05 units, about 500 times lighter than a knot; left is negative, right is positive.",
+    "There is no accepted Theory of Everything; string theory and loop quantum gravity are both unproven.",
+    "Dark matter is about 27 percent, dark energy about 68 percent, and ordinary matter about 5 percent, in the scientists' numbers; no dark matter particle has been directly detected.",
+    "No AI has been proved conscious; there is no agreed test for consciousness.",
+    "Loomling does not feel anything; it is a program that learns, reflects, and evolves in code.",
+    "Blue sky is scattered blue sunlight; night sky is black because there is no sunlight to scatter.",
+    "A leaf is green because chlorophyll absorbs red and blue light and reflects green; yellow, orange and red pigments are hidden under the green all year.",
+    "Hydrogen formed about 380,000 years after the Big Bang; the Big Bang was about 13.8 billion years ago."
+  ]
+}
