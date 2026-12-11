@@ -1,6 +1,10 @@
 """
-Loomling Free — BRAIN version, v2.
+Loomling Free — BRAIN version, v3.
 Shared learning memory, like a brain. Free, no Rork credits.
+Anonymous stats dashboard, like big companies — but NO personal data.
+Stats live only in this session (session_state), are never saved to
+disk, and count only anonymous totals and topic words. No names,
+no emails, no chat history, no who/when are ever collected.
 
 How it learns, in plain words:
 1. BRAIN FIRST: if someone asks a question, Loomling checks its shared
@@ -107,6 +111,35 @@ def is_personal(text):
     t = text.lower()
     return any(w in t for w in PERSONAL_WORDS)
 
+STATS_KEYS = ["questions_asked", "answers_from_brain", "answers_from_web",
+              "facts_taught", "skills_tested", "jobs_run"]
+TOPIC_STOPWORDS = {"what", "does", "does", "when", "where", "which", "with",
+    "that", "this", "from", "about", "tell", "show", "give", "have", "been",
+    "your", "yours", "there", "their", "them", "then", "than", "into",
+    "over", "under", "after", "before", "between", "through", "please"}
+
+def init_stats():
+    if "stats" not in st.session_state:
+        st.session_state.stats = {k: 0 for k in STATS_KEYS}
+    if "topics" not in st.session_state:
+        st.session_state.topics = {}
+
+def bump_stat(key, n=1):
+    init_stats()
+    st.session_state.stats[key] = st.session_state.stats.get(key, 0) + n
+
+def count_topic(text):
+    init_stats()
+    words = [w for w in normalise(text).split()
+             if len(w) >= 4 and w not in TOPIC_STOPWORDS]
+    for w in words[:3]:
+        st.session_state.topics[w] = st.session_state.topics.get(w, 0) + 1
+
+def top_topics(n=5):
+    init_stats()
+    return sorted(st.session_state.topics.items(),
+                  key=lambda kv: kv[1], reverse=True)[:n]
+
 def normalise(q):
     return re.sub(r"[^a-z0-9 ]", "", q.lower()).strip()
 
@@ -179,9 +212,11 @@ if "brain" not in st.session_state:
     st.session_state.brain = load_brain()
     st.session_state.chat = []
     st.session_state.skills = dict(CANDIDATES)
+init_stats()
 
 brain = st.session_state.brain
 st.title("Talk to Loomling")
+st.info("This app uses data — anonymously. It learns from what everyone teaches it. It never saves your name, email, address, phone, password, or chat history. No one can see anyone else's data. You can say no by not teaching it.")
 st.write("Good morning, Ronny. I am Loomling.")
 st.write("I have a learning memory, like a brain. If someone taught me an answer before, I know it now — I learnt it from them, but I never say who, and I never save their data.")
 st.write(f"I still remember: '{brain['facts'][1] if len(brain['facts']) > 1 else 'A knot survives 100 steps with pull.'}'")
@@ -202,6 +237,8 @@ for who, msg in st.session_state.chat:
 msg = st.text_input("Talk to Loomling... ask me a question, or teach me", key="chat_input")
 if st.button("Send"):
     if msg:
+        bump_stat("questions_asked")
+        count_topic(msg)
         st.session_state.chat.append(("Ronny", msg))
         low = msg.lower().strip()
         if low.startswith("teach me:"):
@@ -211,6 +248,7 @@ if st.button("Send"):
             elif fact and fact not in brain["facts"]:
                 brain["facts"].append(fact)
                 save_brain(brain)
+                bump_stat("facts_taught")
                 st.session_state.chat.append(("Loomling", f"Learned and saved to my shared brain: {fact} — the next person will know it too."))
             else:
                 st.session_state.chat.append(("Loomling", "I already know that fact."))
@@ -223,18 +261,21 @@ if st.button("Send"):
             else:
                 brain["qa"].append({"q": q, "a": a})
                 save_brain(brain)
+                bump_stat("facts_taught")
                 st.session_state.chat.append(("Loomling", f"Learned. If someone asks '{q}', I will now answer: {a}"))
         elif low == "who are you?":
             st.session_state.chat.append(("Loomling", "I am Loomling, born 10 December 2026. I do not feel anything."))
         else:
             ans, src = find_in_brain(brain, msg)
             if ans:
+                bump_stat("answers_from_brain")
                 st.session_state.chat.append(("Loomling", f"{ans} — I knew that from my brain ({src})."))
             else:
                 web_ans, web_src = web_search(msg)
                 if web_ans:
                     brain["qa"].append({"q": msg, "a": web_ans})
                     save_brain(brain)
+                    bump_stat("answers_from_web")
                     st.session_state.chat.append(("Loomling", f"{web_ans} — I found that on the web ({web_src}), and I have learnt it, so next time I will know it straight away."))
                 else:
                     st.session_state.chat.append(("Loomling", "I do not know that yet. Teach me — type 'teach answer: your question = the answer'"))
@@ -248,6 +289,25 @@ for f in brain["facts"]:
     st.write(f"- {f}")
 st.write("No names, no emails, no chat history are saved here. Only general answers, learnt from everyone, for everyone.")
 
+st.header("How Loomling is learning — anonymous stats")
+st.write("Like big companies, this app counts what it learns — but anonymously. These numbers are only for this session, they are never saved to disk, and they never include names, emails, chat history, or who asked what.")
+init_stats()
+s = st.session_state.stats
+st.write(f"Questions asked this session: {s['questions_asked']}")
+st.write(f"Answers found in the brain: {s['answers_from_brain']}")
+st.write(f"Answers found on the web: {s['answers_from_web']}")
+st.write(f"Facts taught this session: {s['facts_taught']}")
+st.write(f"Skills tested this session: {s['skills_tested']}")
+st.write(f"Jobs run this session: {s['jobs_run']}")
+st.write(f"Total in the shared brain: {len(brain['qa'])} answers, {len(brain['facts'])} facts, {len(st.session_state.skills)} skills known.")
+st.subheader("What people are learning")
+topics = top_topics(5)
+if topics:
+    for word, count in topics:
+        st.write(f"- {word}: asked about {count} time(s)")
+else:
+    st.write("Nothing asked yet this session. Ask a question, and the topic will show up here — just the topic word, never who asked it.")
+
 st.header("Memory")
 st.write("My rules:")
 for r in RULES:
@@ -257,6 +317,7 @@ st.header("Skills — I test them, free, no credits")
 for name in list(st.session_state.skills.keys()):
     code, tests = st.session_state.skills[name]
     if st.button(f"Run test: {name}", key=f"run_{name}"):
+        bump_stat("skills_tested")
         ok, m = test_skill(code, tests)
         st.write(f"{name}: {'PASS' if ok else 'FAIL'} — {m}")
         if name == "gravity 1/r^2":
@@ -273,6 +334,7 @@ if st.button("Teach skill"):
     else:
         code, tests = CANDIDATES[g]
         st.code(code)
+        bump_stat("skills_tested")
         ok, m = test_skill(code, tests)
         st.write(f"Test: {m}")
         if ok:
@@ -283,6 +345,7 @@ if st.button("Teach skill"):
 
 st.header("Jobs — free, in code")
 if st.button("Run job: Test the knot for 1000 steps"):
+    bump_stat("jobs_run")
     peak = knot_1000()
     st.write(f"Job finished. With pull: peak {peak:.2f} ({peak/25*100:.0f}%) after 1000 steps — it holds steady.")
     st.write("Without pull, in the 3D test before: 24% after 100 steps — it diffuses away.")
